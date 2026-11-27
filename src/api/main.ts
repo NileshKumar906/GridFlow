@@ -115,7 +115,6 @@ app.get('/stats', async () => {
 
   return {
     ...r.rows[0],
-    deadLettersSeenByThisWorker: 0,
   };
 });
 
