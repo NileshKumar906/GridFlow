@@ -1,0 +1,1 @@
+import {XMLParser} from 'fast-xml-parser';import {readFileSync} from 'node:fs';const parser=new XMLParser({ignoreAttributes:true,parseTagValue:true});export function parseXmlFile(path:string):unknown{return parser.parse(readFileSync(path,'utf8'));}

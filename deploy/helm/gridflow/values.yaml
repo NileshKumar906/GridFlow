@@ -1,0 +1,11 @@
+image:
+  repository: gridflow
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+replicas: 1
+kafkaBrokers: kafka:9092
+databaseUrl: ""
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+batchSize: 500

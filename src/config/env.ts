@@ -1,0 +1,4 @@
+import {z} from 'zod';
+const schema=z.object({DATABASE_URL:z.string().url().or(z.string().startsWith('postgres://')),KAFKA_BROKERS:z.string().min(1),KAFKA_GROUP_ID:z.string().default('gridflow-worker'),FLOWS_DIR:z.string().default('flows'),INBOX_DIR:z.string().default('data/inbox'),LATE_WINDOW_HOURS:z.coerce.number().positive().default(24),BATCH_SIZE:z.coerce.number().int().positive().max(1000).default(500),BATCH_MAX_WAIT_MS:z.coerce.number().positive().default(200),DB_RETRIES:z.coerce.number().int().nonnegative().default(5),XML_LARGE_FILE_BYTES:z.coerce.number().int().positive().default(5*1024*1024)});
+export type Env=z.infer<typeof schema>;
+export function loadEnv():Env {const result=schema.safeParse(process.env);if(!result.success)throw new Error(`Invalid environment configuration: ${result.error.message}`);return result.data;}

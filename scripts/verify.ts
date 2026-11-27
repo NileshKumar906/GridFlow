@@ -1,0 +1,1 @@
+import {pool} from '../src/db/pool.js';try{const r=await pool.query('SELECT count(*)::int AS readings,count(*) FILTER(WHERE is_late)::int AS late FROM meter_readings');console.log('Database summary:',r.rows[0]);console.log('Manifest comparison: NOT IMPLEMENTED (manifest format and DLQ verification pending)');process.exitCode=2;}finally{await pool.end();}

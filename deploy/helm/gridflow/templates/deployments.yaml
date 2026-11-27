@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gridflow-api}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector: {matchLabels: {app: gridflow-api}}
+  template:
+    metadata: {labels: {app: gridflow-api}}
+    spec:
+      terminationGracePeriodSeconds: 25
+      containers:
+      - name: api
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        command: ["node","dist/src/api/main.js"]
+        ports: [{containerPort: 3000}]
+        env:
+        - {name: DATABASE_URL, value: {{ .Values.databaseUrl | quote }} }
+        - {name: KAFKA_BROKERS, value: {{ .Values.kafkaBrokers | quote }} }
+        livenessProbe: {httpGet: {path: /health, port: 3000}, initialDelaySeconds: 10}
+        readinessProbe: {httpGet: {path: /ready, port: 3000}, initialDelaySeconds: 5}
+        resources: {{- toYaml .Values.resources | nindent 10 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gridflow-worker}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: gridflow-worker}}
+  template:
+    metadata: {labels: {app: gridflow-worker}}
+    spec:
+      terminationGracePeriodSeconds: 25
+      containers:
+      - name: worker
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        command: ["node","dist/src/worker/main.js"]
+        env:
+        - {name: DATABASE_URL, value: {{ .Values.databaseUrl | quote }} }
+        - {name: KAFKA_BROKERS, value: {{ .Values.kafkaBrokers | quote }} }
+        resources: {{- toYaml .Values.resources | nindent 10 }}

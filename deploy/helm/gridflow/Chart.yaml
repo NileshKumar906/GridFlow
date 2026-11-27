@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gridflow
+description: GridFlow simulated meter integration engine
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

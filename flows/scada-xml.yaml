@@ -1,0 +1,21 @@
+id: scada-xml
+enabled: true
+source:
+  type: xml-file
+  directory: data/inbox
+  recordPath: MeterReadings.Reading
+  fieldMap:
+    meterId: mRID
+    readingType: readingType
+    timestamp: timestamp
+    value: value
+    unit: unit
+stages:
+  - validate: canonical-v1
+  - transform: [normalize-units, to-utc]
+  - enrich: meter-registry
+sink:
+  type: postgres
+  table: meter_readings
+onError:
+  deadLetterTopic: gridflow.dlq

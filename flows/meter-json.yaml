@@ -1,0 +1,17 @@
+id: meter-json
+enabled: true
+source:
+  type: kafka
+  topic: meter.readings.json
+  format: json
+stages:
+  - validate: canonical-v1
+  - transform: [normalize-units, to-utc]
+  - enrich: meter-registry
+sink:
+  type: postgres
+  table: meter_readings
+  batchSize: 500
+  maxWaitMs: 200
+onError:
+  deadLetterTopic: gridflow.dlq
